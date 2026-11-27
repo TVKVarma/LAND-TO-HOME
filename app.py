@@ -17,7 +17,7 @@ def home():
 
 @app.get("/<path:filename>")
 def static_files(filename: str):
-    allowed = {"styles.css", "app.js", "three-room.js", "robots.txt"}
+    allowed = {"styles.css", "app.js", "three-room.js", "robots.txt", "sitemap.xml"}
     if filename not in allowed:
         return "Not found", 404
     return send_from_directory(BASE_DIR, filename)
