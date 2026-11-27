@@ -49,7 +49,7 @@ function drawPlan(plotWidth, plotDepth, houseWidth, houseDepth) {
   svg.style.maxHeight = "none";
   svg.innerHTML = `
     <style>
-      .dim{font:17px 'DM Mono',monospace;fill:#536b5e}.tag{font:13px 'DM Mono',monospace;fill:#77857a;letter-spacing:1px}.panel-title{font:700 22px 'DM Sans',sans-serif;fill:#234a3c}.panel-note{font:14px 'DM Sans',sans-serif;fill:#77857a}
+      .dim{font:26px 'DM Mono',monospace;fill:#536b5e}.tag{font:20px 'DM Mono',monospace;fill:#77857a;letter-spacing:1px}.panel-title{font:700 29px 'DM Sans',sans-serif;fill:#234a3c}.panel-note{font:18px 'DM Sans',sans-serif;fill:#77857a}
     </style>
     <rect width="520" height="550" fill="#f0f2ea"/>
     <text x="260" y="42" text-anchor="middle" class="panel-title">PLOT OVERVIEW</text>
@@ -59,7 +59,7 @@ function drawPlan(plotWidth, plotDepth, houseWidth, houseDepth) {
     <rect x="${plotX}" y="${plotY}" width="${plotW}" height="${plotH}" rx="3" fill="#e7ede2" stroke="#bd8a54" stroke-width="3" stroke-dasharray="9 6"/>
     <rect x="${houseX}" y="${houseY}" width="${houseW}" height="${houseH}" rx="2" fill="#dceee6" stroke="#4f7968" stroke-width="3"/>
     <text x="${plotX + plotW / 2}" y="${Math.min(plotY + plotH + 25, 525)}" text-anchor="middle" class="tag">LAND AREA · ${fmt(plotWidth * plotDepth, 1)} m²</text>
-    <text x="${houseX + houseW / 2}" y="${houseY + houseH / 2}" text-anchor="middle" class="panel-note">HOUSE FOOTPRINT</text>
+    <text x="${houseX + houseW / 2}" y="${houseY + houseH / 2}" text-anchor="middle" class="panel-note">HOUSE</text>
   `;
   byId("plan-caption").textContent = "Scaled plot overview · house footprint · one floor shown";
 }
