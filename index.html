@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan a home concept from measured plot dimensions. Sketch a simple floor layout and explore rough material and construction cost estimates.">
+  <meta name="theme-color" content="#173e36">
+  <meta property="og:title" content="Bhoomi Blueprint | Land-to-Home Planner">
+  <meta property="og:description" content="Turn measured plot dimensions into a simple house layout and a rough planning estimate.">
+  <title>Bhoomi Blueprint | Land-to-Home Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Bhoomi Blueprint",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any modern web browser",
+      "description": "A browser-based concept planner for measured plot dimensions, room layouts, and preliminary cost estimates."
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Bhoomi Blueprint home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>Bhoomi <b>Blueprint</b></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#planner">Planner</a>
+      <a href="#how-it-works">How it works</a>
+      <a class="nav-cta" href="#planner">Start a plan <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> A home-planning concept tool</p>
+        <h1>Your plot.<br><em>Your first plan.</em></h1>
+        <p class="hero-text">Explore a simple room layout and early cost estimate using your plot measurements. Change the dimensions, try room combinations, and see the plan update.</p>
+        <a class="primary-button" href="#planner">Plan my home <span aria-hidden="true">↓</span></a>
+        <p class="hero-note">A planning aid for ideas, not construction drawings.</p>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a home floor plan">
+        <div class="art-caption"><span>CONCEPT / 01</span><span>LAND TO LAYOUT</span></div>
+        <div class="blueprint-card">
+          <div class="blueprint-grid"></div>
+          <div class="mini-plan">
+            <div class="mini-room mini-living">LIVING</div>
+            <div class="mini-room mini-bed">BEDROOM</div>
+            <div class="mini-room mini-kitchen">KITCHEN</div>
+            <div class="mini-room mini-bath">BATH</div>
+            <div class="north-mark">N <span>↑</span></div>
+          </div>
+          <div class="art-scale"><span>12.0 m</span><span>20.0 m</span><span>MEASURED PLOT</span></div>
+        </div>
+        <div class="art-stamp"><span>⌂</span><small>IDEAS<br>TAKE SHAPE</small></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Planner features">
+      <div><span class="strip-number">01</span><span>Use measured dimensions</span></div>
+      <div><span class="strip-number">02</span><span>Explore a room layout</span></div>
+      <div><span class="strip-number">03</span><span>Adjust local cost inputs</span></div>
+      <div class="privacy-note"><span aria-hidden="true">◉</span> Photo stays in your browser</div>
+    </section>
+
+    <section class="planner-section" id="planner">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE PLANNER</p>
+          <h2>Start with your site</h2>
+        </div>
+        <p class="section-intro">Enter dimensions from a survey or a reliable measurement. A regular photograph alone cannot reveal true land size.</p>
+      </div>
+
+      <div class="planner-grid">
+        <form id="planner-form" class="planner-form">
+          <div class="form-step"><span>01</span><div><h3>Site details</h3><p>Photo is optional and used only as a visual reference.</p></div></div>
+          <label class="upload-box" for="site-photo">
+            <input id="site-photo" type="file" accept="image/*">
+            <span class="upload-icon" aria-hidden="true">＋</span>
+            <span class="upload-title">Add a land photo</span>
+            <span class="upload-caption">JPG or PNG · optional</span>
+          </label>
+          <div id="photo-preview-wrap" class="photo-preview-wrap" hidden>
+            <img id="photo-preview" alt="Selected land photo preview">
+            <button type="button" id="remove-photo" class="text-button">Remove photo</button>
+          </div>
+
+          <div class="input-grid two-col">
+            <label>Plot width <span>metres</span><input id="plot-width" type="number" min="1" max="500" step="0.1" value="12" required></label>
+            <label>Plot depth <span>metres</span><input id="plot-depth" type="number" min="1" max="500" step="0.1" value="20" required></label>
+          </div>
+
+          <div class="form-step second-step"><span>02</span><div><h3>Home concept</h3><p>Choose the building footprint and number of floors.</p></div></div>
+          <div class="input-grid two-col">
+            <label>House width <span>metres</span><input id="house-width" type="number" min="1" max="500" step="0.1" value="9" required></label>
+            <label>House depth <span>metres</span><input id="house-depth" type="number" min="1" max="500" step="0.1" value="14" required></label>
+            <label>Number of floors<input id="floors" type="number" min="1" max="5" step="1" value="1" required></label>
+            <label>Room names <span>comma separated</span><input id="rooms" type="text" value="Living room, Bedroom 1, Bedroom 2, Kitchen, Bathroom" required></label>
+          </div>
+
+          <div class="form-step second-step"><span>03</span><div><h3>Local cost inputs</h3><p>Use rates from a current local quote.</p></div></div>
+          <label class="wide-label">All-in construction rate <span>₹ per sq ft · example value</span>
+            <input id="build-rate" type="number" min="0" step="1" value="2000">
+          </label>
+          <details class="rate-details">
+            <summary>Material rates and quantity assumptions</summary>
+            <p class="details-note">Example rates and quantity factors are editable placeholders, not current market prices or a bill of quantities.</p>
+            <div class="rate-head"><span>Material</span><span>Qty / sq ft</span><span>Rate</span></div>
+            <div class="rate-row"><label for="cement-factor">Cement (bags)</label><input id="cement-factor" type="number" min="0" step="0.01" value="0.4" aria-label="Cement bags per square foot"><input id="cement-rate" type="number" min="0" step="1" value="350" aria-label="Cement rate per bag"></div>
+            <div class="rate-row"><label for="steel-factor">Steel (kg)</label><input id="steel-factor" type="number" min="0" step="0.1" value="4" aria-label="Steel kg per square foot"><input id="steel-rate" type="number" min="0" step="1" value="65" aria-label="Steel rate per kg"></div>
+            <div class="rate-row"><label for="brick-factor">Bricks (pieces)</label><input id="brick-factor" type="number" min="0" step="0.1" value="8" aria-label="Bricks per square foot"><input id="brick-rate" type="number" min="0" step="0.1" value="10" aria-label="Brick rate per piece"></div>
+            <div class="rate-row"><label for="sand-factor">Sand (cu ft)</label><input id="sand-factor" type="number" min="0" step="0.1" value="1.5" aria-label="Sand cubic feet per square foot"><input id="sand-rate" type="number" min="0" step="1" value="60" aria-label="Sand rate per cubic foot"></div>
+            <div class="rate-row"><label for="aggregate-factor">Aggregate (cu ft)</label><input id="aggregate-factor" type="number" min="0" step="0.1" value="1" aria-label="Aggregate cubic feet per square foot"><input id="aggregate-rate" type="number" min="0" step="1" value="70" aria-label="Aggregate rate per cubic foot"></div>
+          </details>
+
+          <button class="primary-button submit-button" type="submit">Generate my concept <span aria-hidden="true">↗</span></button>
+          <p id="form-error" class="form-error" role="alert"></p>
+        </form>
+
+        <div class="results-panel" id="results-panel" aria-live="polite">
+          <div class="results-topline"><span>YOUR CONCEPT</span><span class="live-chip"><i></i> LIVE PREVIEW</span></div>
+          <div class="drawing-wrap"><svg id="plan-svg" viewBox="0 0 900 600" role="img" aria-label="Concept floor plan drawing"></svg></div>
+          <div class="results-actions"><span id="plan-caption">Plan preview updates when you submit.</span><button id="download-plan" type="button" class="text-button">Download SVG ↓</button></div>
+          <div class="metrics-grid">
+            <div class="metric-card"><span>LAND AREA</span><strong id="land-area">—</strong><small id="land-area-sub">Enter dimensions</small></div>
+            <div class="metric-card"><span>BUILT-UP AREA</span><strong id="built-area">—</strong><small id="built-area-sub">Across all floors</small></div>
+            <div class="metric-card cost-card"><span>ROUGH COST RANGE</span><strong id="cost-range">—</strong><small id="cost-caption">Based on entered rate</small></div>
+          </div>
+          <div class="materials-card">
+            <div class="materials-title"><div><span class="eyebrow">EARLY ESTIMATE</span><h3>Material quantities</h3></div><span class="estimate-tag">ROUGH</span></div>
+            <div id="materials-list" class="materials-list"><p>Generate a concept to see rough quantities.</p></div>
+            <p class="cost-note">The all-in construction estimate and material cost breakdown are separate views. Do not add them together.</p>
+          </div>
+          <div id="site-photo-result" class="site-photo-result" hidden><span>REFERENCE PHOTO</span><img id="result-photo" alt="Your uploaded land photo, kept in this browser"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="how-heading"><p class="eyebrow">A CLEAR FIRST STEP</p><h2>From measurements<br>to a conversation.</h2></div>
+      <div class="how-cards">
+        <article><span>01 / MEASURE</span><h3>Start with real dimensions</h3><p>Use your land survey or confirmed measurements. A photo can show context, but it has no dependable scale by itself.</p></article>
+        <article><span>02 / EXPLORE</span><h3>Try a room arrangement</h3><p>The planner makes an equal-grid sketch from your room names. Change the inputs to explore a different concept.</p></article>
+        <article><span>03 / DISCUSS</span><h3>Review with a professional</h3><p>Take your idea to a qualified local architect or engineer for site rules, structure, safety, and a proper quantity estimate.</p></article>
+      </div>
+    </section>
+
+    <section class="final-cta"><div><p class="eyebrow">READY WHEN YOU ARE</p><h2>Give your ideas<br>a place to begin.</h2></div><a class="light-button" href="#planner">Open the planner <span aria-hidden="true">↑</span></a></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">B</span><span>Bhoomi <b>Blueprint</b></span></a><p>For concept planning and learning only. Not a survey, construction drawing, or professional estimate.</p><span>© <span id="year"></span> Bhoomi Blueprint</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
