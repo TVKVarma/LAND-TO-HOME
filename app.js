@@ -36,15 +36,22 @@ function escapeXml(text) {
 }
 
 function drawPlan(plotWidth, plotDepth, houseWidth, houseDepth, roomNames) {
-  const plotX = 120;
-  const plotY = 70;
-  const scale = Math.min(650 / plotWidth, 450 / plotDepth);
-  const plotW = plotWidth * scale;
-  const plotH = plotDepth * scale;
-  const houseW = houseWidth * scale;
-  const houseH = houseDepth * scale;
-  const houseX = plotX + (plotW - houseW) / 2;
-  const houseY = plotY + (plotH - houseH) / 2;
+  // Keep the plot to scale, then show the footprint again in a larger detail
+  // panel so room labels remain legible on large plots and on mobile screens.
+  const plotScale = Math.min(350 / plotWidth, 350 / plotDepth);
+  const plotW = plotWidth * plotScale;
+  const plotH = plotDepth * plotScale;
+  const plotX = 38 + (360 - plotW) / 2;
+  const plotY = 132 + (350 - plotH) / 2;
+  const overviewHouseW = houseWidth * plotScale;
+  const overviewHouseH = houseDepth * plotScale;
+  const overviewHouseX = plotX + (plotW - overviewHouseW) / 2;
+  const overviewHouseY = plotY + (plotH - overviewHouseH) / 2;
+  const detailScale = Math.min(320 / houseWidth, 330 / houseDepth);
+  const houseW = houseWidth * detailScale;
+  const houseH = houseDepth * detailScale;
+  const houseX = 500 + (360 - houseW) / 2;
+  const houseY = 142 + (350 - houseH) / 2;
   const columns = Math.ceil(Math.sqrt(roomNames.length));
   const rows = Math.ceil(roomNames.length / columns);
   let roomShapes = "";
@@ -56,24 +63,42 @@ function drawPlan(plotWidth, plotDepth, houseWidth, houseDepth, roomNames) {
     const cellH = houseH / rows;
     const x = houseX + col * cellW;
     const y = houseY + row * cellH;
-    const label = escapeXml(room);
-    roomShapes += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="#f9fbf6" stroke="#4f7968" stroke-width="2"/>`;
-    roomShapes += `<text x="${x + cellW / 2}" y="${y + cellH / 2}" text-anchor="middle" dominant-baseline="middle" class="room-label">${label}</text>`;
+    const fontSize = Math.max(9, Math.min(13, cellW / 7, cellH / 4));
+    const maxChars = Math.max(5, Math.floor((cellW - 10) / (fontSize * 0.56)));
+    const words = room.split(/\s+/);
+    const lines = [];
+    let line = "";
+    words.forEach((word) => {
+      const next = line ? `${line} ${word}` : word;
+      if (next.length > maxChars && line) { lines.push(line); line = word; }
+      else line = next;
+    });
+    if (line) lines.push(line);
+    const lineHeight = fontSize * 1.2;
+    const firstY = y + cellH / 2 - ((lines.length - 1) * lineHeight) / 2;
+    roomShapes += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="#f9fbf6" stroke="#4f7968" stroke-width="1.5"/>`;
+    roomShapes += `<text x="${x + cellW / 2}" y="${firstY}" text-anchor="middle" dominant-baseline="middle" class="room-label" style="font-size:${fontSize}px">${lines.map((part, i) => `<tspan x="${x + cellW / 2}" dy="${i ? lineHeight : 0}">${escapeXml(part)}</tspan>`).join("")}</text>`;
   });
 
   svg.innerHTML = `
     <style>
-      .dim{font:13px 'DM Mono',monospace;fill:#536b5e}.tag{font:11px 'DM Mono',monospace;fill:#77857a;letter-spacing:1px}.room-label{font:600 12px 'DM Sans',sans-serif;fill:#234a3c}
+      .dim{font:12px 'DM Mono',monospace;fill:#536b5e}.tag{font:10px 'DM Mono',monospace;fill:#77857a;letter-spacing:1px}.room-label{font:600 12px 'DM Sans',sans-serif;fill:#234a3c}.panel-title{font:600 12px 'DM Sans',sans-serif;fill:#234a3c}.panel-note{font:10px 'DM Sans',sans-serif;fill:#77857a}
     </style>
     <rect width="900" height="600" fill="#f0f2ea"/>
-    <text x="${plotX + plotW / 2}" y="${plotY - 20}" text-anchor="middle" class="dim">PLOT WIDTH · ${fmt(plotWidth, 1)} m</text>
-    <text x="${plotX - 17}" y="${plotY + plotH / 2}" text-anchor="middle" class="dim" transform="rotate(-90 ${plotX - 17} ${plotY + plotH / 2})">PLOT DEPTH · ${fmt(plotDepth, 1)} m</text>
+    <text x="38" y="42" class="panel-title">PLOT OVERVIEW</text>
+    <text x="38" y="61" class="panel-note">House footprint shown to scale inside your plot</text>
+    <text x="500" y="42" class="panel-title">ROOM LAYOUT · ENLARGED</text>
+    <text x="500" y="61" class="panel-note">Concept sketch · ${fmt(houseWidth, 1)} × ${fmt(houseDepth, 1)} m footprint</text>
+    <line x1="465" y1="34" x2="465" y2="565" stroke="#d8ded3"/>
+    <text x="${plotX + plotW / 2}" y="${plotY - 12}" text-anchor="middle" class="dim">${fmt(plotWidth, 1)} m</text>
+    <text x="${plotX - 12}" y="${plotY + plotH / 2}" text-anchor="middle" class="dim" transform="rotate(-90 ${plotX - 12} ${plotY + plotH / 2})">${fmt(plotDepth, 1)} m</text>
     <rect x="${plotX}" y="${plotY}" width="${plotW}" height="${plotH}" fill="#e7ede2" stroke="#bd8a54" stroke-width="3" stroke-dasharray="9 7"/>
+    <rect x="${overviewHouseX}" y="${overviewHouseY}" width="${overviewHouseW}" height="${overviewHouseH}" fill="#dceee6" stroke="#4f7968" stroke-width="2"/>
+    <text x="${plotX + plotW / 2}" y="${Math.min(plotY + plotH + 24, 550)}" text-anchor="middle" class="tag">LAND · ${fmt(plotWidth * plotDepth, 1)} m²</text>
     ${roomShapes}
-    <text x="${houseX + houseW / 2}" y="${Math.min(plotY + plotH + 35, 565)}" text-anchor="middle" class="tag">HOUSE FOOTPRINT · ${fmt(houseWidth, 1)} × ${fmt(houseDepth, 1)} m</text>
-    <text x="${plotX + 10}" y="${plotY + 21}" class="tag">PLOT BOUNDARY</text>
+    <rect x="${houseX}" y="${houseY}" width="${houseW}" height="${houseH}" fill="none" stroke="#4f7968" stroke-width="2"/>
   `;
-  byId("plan-caption").textContent = `${roomNames.length} rooms · centred concept footprint · one floor shown`;
+  byId("plan-caption").textContent = `${roomNames.length} rooms · plot overview and enlarged concept layout · one floor shown`;
 }
 
 async function updateResults() {
