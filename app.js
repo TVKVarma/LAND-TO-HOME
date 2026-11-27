@@ -64,10 +64,12 @@ function drawPlan(plotWidth, plotDepth, houseWidth, houseDepth, roomNames) {
     }).join("");
     return `<g><rect x="${x}" y="${y}" width="278" height="178" rx="9" fill="#fffefa" stroke="#dfe5dd"/><text x="${x+15}" y="${y+24}" class="room-title">${escapeXml(room)}</text>${walls}${floor}${furnitureBlocks}<text x="${x+14}" y="${y+159}" class="furniture-note">${escapeXml(furniture.join(" · "))}</text></g>`;
   }).join("");
-  svg.style.maxHeight = "560px";
+  const canvasHeight = Math.max(700,170+rows*190);
+  svg.setAttribute("viewBox", `0 0 900 ${canvasHeight}`);
+  svg.style.maxHeight = "none";
   svg.innerHTML = `
     <style>.dim{font:16px 'DM Mono',monospace;fill:#536b5e}.tag{font:13px 'DM Mono',monospace;fill:#77857a;letter-spacing:1px}.panel-title{font:700 20px 'DM Sans',sans-serif;fill:#234a3c}.panel-note{font:14px 'DM Sans',sans-serif;fill:#77857a}.room-title{font:700 18px 'DM Sans',sans-serif;fill:#234a3c}.furniture-note{font:13px 'DM Sans',sans-serif;fill:#63756a}</style>
-    <rect width="900" height="${Math.max(700,170+rows*190)}" fill="#f0f2ea"/>
+    <rect width="900" height="${canvasHeight}" fill="#f0f2ea"/>
     <text x="25" y="42" class="panel-title">PLOT OVERVIEW</text><text x="25" y="62" class="panel-note">Scale view</text>
     <text x="300" y="42" class="panel-title">3D ROOM CONCEPT</text><text x="300" y="62" class="panel-note">Room-specific furniture shown in position · concept view</text>
     <line x1="275" y1="30" x2="275" y2="${Math.max(660,150+rows*190)}" stroke="#d8ded3"/>
