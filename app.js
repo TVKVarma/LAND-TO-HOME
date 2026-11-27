@@ -53,9 +53,8 @@ function drawPlan(plotWidth, plotDepth, houseWidth, houseDepth) {
     </style>
     <rect width="520" height="550" fill="#f0f2ea"/>
     <text x="260" y="42" text-anchor="middle" class="panel-title">PLOT OVERVIEW</text>
-    <text x="260" y="65" text-anchor="middle" class="panel-note">Measured plot and centered house footprint · one floor</text>
-    <text x="${plotX + plotW / 2}" y="${plotY - 20}" text-anchor="middle" class="dim">${fmt(plotWidth, 1)} m · width</text>
-    <text x="${plotX - 20}" y="${plotY + plotH / 2}" text-anchor="middle" class="dim" transform="rotate(-90 ${plotX - 20} ${plotY + plotH / 2})">${fmt(plotDepth, 1)} m · depth</text>
+    <text x="${plotX + plotW / 2}" y="${plotY - 20}" text-anchor="middle" class="dim">${fmt(plotWidth, 1)} m</text>
+    <text x="${plotX - 20}" y="${plotY + plotH / 2}" text-anchor="middle" class="dim" transform="rotate(-90 ${plotX - 20} ${plotY + plotH / 2})">${fmt(plotDepth, 1)} m</text>
     <rect x="${plotX}" y="${plotY}" width="${plotW}" height="${plotH}" rx="3" fill="#e7ede2" stroke="#bd8a54" stroke-width="3" stroke-dasharray="9 6"/>
     <rect x="${houseX}" y="${houseY}" width="${houseW}" height="${houseH}" rx="2" fill="#dceee6" stroke="#4f7968" stroke-width="3"/>
     <text x="${plotX + plotW / 2}" y="${Math.min(plotY + plotH + 25, 525)}" text-anchor="middle" class="tag">LAND AREA · ${fmt(plotWidth * plotDepth, 1)} m²</text>
