@@ -35,71 +35,33 @@ function escapeXml(text) {
   })[char]);
 }
 
-function drawPlan(plotWidth, plotDepth, houseWidth, houseDepth, roomNames) {
-  const plotScale = Math.min(220 / plotWidth, 290 / plotDepth);
+function drawPlan(plotWidth, plotDepth, houseWidth, houseDepth) {
+  const plotScale = Math.min(340 / plotWidth, 340 / plotDepth);
   const plotW = plotWidth * plotScale;
   const plotH = plotDepth * plotScale;
-  const plotX = 25 + (235 - plotW) / 2;
-  const plotY = 205 + (300 - plotH) / 2;
+  const plotX = (520 - plotW) / 2;
+  const plotY = 275 - plotH / 2;
   const houseW = houseWidth * plotScale;
   const houseH = houseDepth * plotScale;
   const houseX = plotX + (plotW - houseW) / 2;
   const houseY = plotY + (plotH - houseH) / 2;
-  const columns = 2;
-  const rows = Math.ceil(roomNames.length / columns);
-  const roomTiles = roomNames.map((room, index) => {
-    const col = index % columns;
-    const row = Math.floor(index / columns);
-    const x = 300 + col * 292;
-    const y = 145 + row * 190;
-    const key = room.toLowerCase();
-    let furniture;
-    if (/bed|master|guest/.test(key)) furniture = ["Bed", "Wardrobe", "Dressing table", "Bedside" ];
-    else if (/living|lounge|family|drawing/.test(key)) furniture = ["Sofa", "Coffee table", "TV unit"];
-    else if (/kitchen/.test(key)) furniture = ["Counter", "Sink", "Stove", "Fridge"];
-    else if (/bath|toilet|wash/.test(key)) furniture = ["Shower", "Washbasin", "WC"];
-    else if (/dining/.test(key)) furniture = ["Dining table", "Chairs", "Storage"];
-    else if (/study|office/.test(key)) furniture = ["Desk", "Chair", "Bookcase"];
-    else furniture = ["Storage", "Table", "Seating"];
-    const cx = x + 132;
-    const cy = y + 83;
-    const floor = `<path d="M${cx - 92} ${cy} L${cx} ${cy - 42} L${cx + 92} ${cy} L${cx} ${cy + 42} Z" fill="#e5eee5" stroke="#557a68" stroke-width="1.5"/>`;
-    const walls = `<path d="M${cx - 92} ${cy} L${cx} ${cy - 42} L${cx} ${cy - 76} L${cx - 92} ${cy - 34} Z" fill="#d4e3d8" stroke="#557a68"/><path d="M${cx} ${cy - 42} L${cx + 92} ${cy} L${cx + 92} ${cy - 34} L${cx} ${cy - 76} Z" fill="#c4d8ca" stroke="#557a68"/>`;
-    const colors = ["#729a86", "#c39b6d", "#7895a2", "#baa783"];
-    const furnitureBlocks = furniture.slice(0, 4).map((item, itemIndex) => {
-      const positions = [[cx - 42, cy - 2], [cx + 22, cy - 17], [cx - 4, cy + 16], [cx + 45, cy + 6]];
-      const [fx, fy] = positions[itemIndex];
-      const w = itemIndex === 0 ? 27 : 19;
-      const d = itemIndex === 0 ? 17 : 13;
-      const h = itemIndex === 0 ? 19 : 15;
-      const color = colors[itemIndex];
-      return `<path d="M${fx - w / 2} ${fy} L${fx} ${fy - d / 2} L${fx + w / 2} ${fy} L${fx} ${fy + d / 2} Z" fill="${color}" stroke="#385d4d" stroke-width="1"/><path d="M${fx - w / 2} ${fy} L${fx} ${fy + d / 2} L${fx} ${fy + d / 2 + h} L${fx - w / 2} ${fy + h} Z" fill="#557b68" stroke="#385d4d" stroke-width="1"/><path d="M${fx} ${fy + d / 2} L${fx + w / 2} ${fy} L${fx + w / 2} ${fy + h} L${fx} ${fy + d / 2 + h} Z" fill="#416854" stroke="#385d4d" stroke-width="1"/>`;
-    }).join("");
-    const shortFurniture = furniture.join(" · ");
-    return `<g><rect x="${x}" y="${y}" width="278" height="178" rx="9" fill="#fffefa" stroke="#dfe5dd"/><text x="${x + 15}" y="${y + 20}" class="room-title">${escapeXml(room)}</text>${walls}${floor}${furnitureBlocks}<text x="${x + 14}" y="${y + 159}" class="furniture-note">${escapeXml(shortFurniture)}</text></g>`;
-  }).join("");
-
-  const canvasHeight = Math.max(700, 170 + rows * 190);
-  svg.setAttribute("viewBox", `0 0 900 ${canvasHeight}`);
+  svg.setAttribute("viewBox", "0 0 520 550");
   svg.style.maxHeight = "none";
   svg.innerHTML = `
     <style>
-      .dim{font:16px 'DM Mono',monospace;fill:#536b5e}.tag{font:13px 'DM Mono',monospace;fill:#77857a;letter-spacing:1px}.panel-title{font:700 20px 'DM Sans',sans-serif;fill:#234a3c}.panel-note{font:14px 'DM Sans',sans-serif;fill:#77857a}.room-title{font:700 18px 'DM Sans',sans-serif;fill:#234a3c}.furniture-note{font:13px 'DM Sans',sans-serif;fill:#63756a}
+      .dim{font:17px 'DM Mono',monospace;fill:#536b5e}.tag{font:13px 'DM Mono',monospace;fill:#77857a;letter-spacing:1px}.panel-title{font:700 22px 'DM Sans',sans-serif;fill:#234a3c}.panel-note{font:14px 'DM Sans',sans-serif;fill:#77857a}
     </style>
-    <rect width="900" height="${canvasHeight}" fill="#f0f2ea"/>
-    <text x="25" y="42" class="panel-title">PLOT OVERVIEW</text>
-    <text x="25" y="62" class="panel-note">Scale view</text>
-    <text x="300" y="42" class="panel-title">3D ROOM CONCEPT</text>
-    <text x="300" y="62" class="panel-note">Room-specific furniture shown in position · concept view</text>
-    <line x1="275" y1="30" x2="275" y2="${Math.max(660, 150 + rows * 190)}" stroke="#d8ded3"/>
-    <text x="${plotX + plotW / 2}" y="${plotY - 12}" text-anchor="middle" class="dim">${fmt(plotWidth, 1)} m</text>
-    <text x="${plotX - 10}" y="${plotY + plotH / 2}" text-anchor="middle" class="dim" transform="rotate(-90 ${plotX - 10} ${plotY + plotH / 2})">${fmt(plotDepth, 1)} m</text>
-    <rect x="${plotX}" y="${plotY}" width="${plotW}" height="${plotH}" fill="#e7ede2" stroke="#bd8a54" stroke-width="2.5" stroke-dasharray="8 6"/>
-    <rect x="${houseX}" y="${houseY}" width="${houseW}" height="${houseH}" fill="#dceee6" stroke="#4f7968" stroke-width="2"/>
-    <text x="${plotX + plotW / 2}" y="${Math.min(plotY + plotH + 20, 555)}" text-anchor="middle" class="tag">${fmt(plotWidth * plotDepth, 1)} m² LAND</text>
-    ${roomTiles}
+    <rect width="520" height="550" fill="#f0f2ea"/>
+    <text x="260" y="42" text-anchor="middle" class="panel-title">PLOT OVERVIEW</text>
+    <text x="260" y="65" text-anchor="middle" class="panel-note">Measured plot and centered house footprint · one floor</text>
+    <text x="${plotX + plotW / 2}" y="${plotY - 20}" text-anchor="middle" class="dim">${fmt(plotWidth, 1)} m · width</text>
+    <text x="${plotX - 20}" y="${plotY + plotH / 2}" text-anchor="middle" class="dim" transform="rotate(-90 ${plotX - 20} ${plotY + plotH / 2})">${fmt(plotDepth, 1)} m · depth</text>
+    <rect x="${plotX}" y="${plotY}" width="${plotW}" height="${plotH}" rx="3" fill="#e7ede2" stroke="#bd8a54" stroke-width="3" stroke-dasharray="9 6"/>
+    <rect x="${houseX}" y="${houseY}" width="${houseW}" height="${houseH}" rx="2" fill="#dceee6" stroke="#4f7968" stroke-width="3"/>
+    <text x="${plotX + plotW / 2}" y="${Math.min(plotY + plotH + 25, 525)}" text-anchor="middle" class="tag">LAND AREA · ${fmt(plotWidth * plotDepth, 1)} m²</text>
+    <text x="${houseX + houseW / 2}" y="${houseY + houseH / 2}" text-anchor="middle" class="panel-note">HOUSE FOOTPRINT</text>
   `;
-  byId("plan-caption").textContent = `${roomNames.length} furnished room concepts · isometric 3D-style view · one floor shown`;
+  byId("plan-caption").textContent = "Scaled plot overview · house footprint · one floor shown";
 }
 
 async function updateResults() {
